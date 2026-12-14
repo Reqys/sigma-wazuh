@@ -1,8 +1,7 @@
 # Linux logsources -> Wazuh 4.x rule tree.
 #
-# Parents use <if_group> so a converted rule is evaluated as a child of whichever stock
-# rule matched the event (5710, 5715, 5403, ...). An <if_sid> on the root rule (5700)
-# would lose to the stock child that matches first.
+# Parents use <if_group> so a converted rule is evaluated for every event of the family
+# (any stock rule in group sshd, sudo, audit, ...) without listing stock rule ids.
 #
 # Field names come from the stock decoders (checked with wazuh-logtest on 4.14):
 #   sshd     -> srcip, srcuser, dstuser (all static)

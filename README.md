@@ -87,11 +87,11 @@ no_match:   # no line may raise one of them
    `.pem` becomes `(?is)^(?=.*base64)(?=.* -d)(?!.*\.pem)`. Sigma's case-insensitive
    matching, `*`/`?` wildcards and the `contains`, `startswith`, `endswith`, `all`, `re`,
    `cased` and `windash` modifiers are supported. Keyword lists become `<regex>` on the log.
-3. **Placement in the rule tree.** A child of the root rule (for example `if_sid 5700` for
-   sshd) never fires when a stock child such as 5710 matches first. The mappings use
-   `<if_group>` instead (`sshd`, `sudo`, `audit`, `syslog`, ...), so the converted rule is
-   evaluated under whichever stock rule matched the event. Logsources whose events may have
-   no decoder at all (auth, syslog, cron) also get a top-level copy.
+3. **Placement in the rule tree.** Each logsource hangs its rules on a stock rule group
+   with `<if_group>` (`sshd`, `sudo`, `audit`, `syslog`, ...) rather than on one rule id,
+   so a converted rule is evaluated for every event of that family without listing the
+   stock rule ids. Logsources whose events may have no decoder at all (auth, syslog, cron)
+   also get a top-level copy.
 4. **Field mapping.** `mappings/*.yml` maps each logsource to its parent and each Sigma field
    to a decoded Wazuh field, a static-field tag (`<user>`, `<program_name>`), a `key=value`
    pair in the raw line (auditd `type=EXECVE`) or the first word of a logged command line.
