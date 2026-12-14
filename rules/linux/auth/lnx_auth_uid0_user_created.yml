@@ -1,0 +1,20 @@
+title: New Local User With UID 0
+id: 6a0dd59f-b884-4303-8007-b73c12e42be5
+status: experimental
+description: A second account with UID 0 is a root-equivalent backdoor that survives a root password change.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    program_name: useradd
+    uid: '0'
+  condition: selection
+falsepositives:
+  - None expected
+level: critical

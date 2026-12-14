@@ -1,0 +1,18 @@
+title: SSH Brute Force From One Source
+id: ddce65ec-380e-471e-9a17-d6413fbfa93c
+status: experimental
+description: Many failed SSH logins from one address in a short window. Kept here to show how the converter reports rules it does not translate; Wazuh covers this with its own frequency rule 5763.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.credential-access
+  - attack.t1110
+logsource:
+  product: linux
+  service: sshd
+detection:
+  keywords:
+    - 'Failed password'
+  timeframe: 2m
+  condition: keywords | count() by srcip > 8
+level: medium

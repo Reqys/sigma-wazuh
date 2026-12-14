@@ -1,0 +1,22 @@
+title: Crontab Edited Or Replaced
+id: 17eeff63-fc4c-40e5-b73b-9007e3730a49
+status: experimental
+description: The crontab binary runs for anything other than listing jobs, so a user's scheduled jobs are being edited, replaced or removed.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    type: EXECVE
+    exe|endswith: '/crontab'
+  filter_list:
+    a1: '-l'
+  condition: selection and not filter_list
+falsepositives:
+  - Administrators maintaining their own jobs
+level: medium

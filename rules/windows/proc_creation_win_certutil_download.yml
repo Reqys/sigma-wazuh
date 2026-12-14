@@ -1,0 +1,24 @@
+title: Certutil Used To Download A File
+id: 3db0d6b3-17f2-4e57-8892-8d96bd13808b
+status: experimental
+description: certutil.exe with -urlcache or -verifyctl fetches a remote file, a well-known living-off-the-land download.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    - Image|endswith: '\certutil.exe'
+    - OriginalFileName: 'CertUtil.exe'
+  selection_cli:
+    CommandLine|contains|windash:
+      - '-urlcache'
+      - '-verifyctl'
+  condition: all of selection_*
+falsepositives:
+  - Rare
+level: high

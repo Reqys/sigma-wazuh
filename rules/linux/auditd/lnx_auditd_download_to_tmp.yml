@@ -1,0 +1,27 @@
+title: Curl Or Wget Writes A Download Into A Temp Directory
+id: 7bc18a10-65dc-403d-b9ef-7ad71bc1e6df
+status: experimental
+description: A download tool saves a file under /tmp, /var/tmp or /dev/shm, where attackers stage payloads before running them.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_exec:
+    type: EXECVE
+    exe|endswith:
+      - '/curl'
+      - '/wget'
+  selection_tmp:
+    - a1|startswith: ['/tmp/', '/var/tmp/', '/dev/shm/']
+    - a2|startswith: ['/tmp/', '/var/tmp/', '/dev/shm/']
+    - a3|startswith: ['/tmp/', '/var/tmp/', '/dev/shm/']
+    - a4|startswith: ['/tmp/', '/var/tmp/', '/dev/shm/']
+  condition: selection_exec and selection_tmp
+falsepositives:
+  - Installers that download into /tmp
+level: medium

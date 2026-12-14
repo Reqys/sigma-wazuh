@@ -1,0 +1,28 @@
+title: Sudo Command Grants Passwordless Sudo Or Writes To Sudoers
+id: 5b772f82-4b49-42ce-813c-47daf45c42f0
+status: experimental
+description: A command run through sudo either contains a NOPASSWD entry or writes into /etc/sudoers or /etc/sudoers.d with a shell utility instead of visudo.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.003
+logsource:
+  product: linux
+  service: sudo
+detection:
+  selection_nopasswd:
+    COMMAND|contains: 'NOPASSWD'
+  selection_writer:
+    COMMAND|contains:
+      - '/tee '
+      - 'tee '
+      - 'sed -i'
+      - 'echo '
+      - '/cp '
+  selection_target:
+    COMMAND|contains: '/etc/sudoers'
+  condition: selection_nopasswd or (selection_writer and selection_target)
+falsepositives:
+  - Configuration management that writes sudoers drop-ins through sudo
+level: high

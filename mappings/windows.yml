@@ -1,0 +1,40 @@
+# Windows (Sysmon and Security channel) -> Wazuh 4.x eventchannel fields.
+#
+# Conversion only: wazuh-logtest reads a raw line and cannot replay an EventChannel event,
+# so the test harness does not cover these logsources. Verify on a real Windows agent.
+testable: false
+
+logsources:
+
+  - logsource: {product: windows, category: process_creation}
+    parents:
+      - {if_group: sysmon_event1}
+    keywords: false
+    fields:
+      Image: {field: win.eventdata.image}
+      CommandLine: {field: win.eventdata.commandLine}
+      ParentImage: {field: win.eventdata.parentImage}
+      ParentCommandLine: {field: win.eventdata.parentCommandLine}
+      OriginalFileName: {field: win.eventdata.originalFileName}
+      Product: {field: win.eventdata.product}
+      Company: {field: win.eventdata.company}
+      Description: {field: win.eventdata.description}
+      User: {field: win.eventdata.user}
+      IntegrityLevel: {field: win.eventdata.integrityLevel}
+      Hashes: {field: win.eventdata.hashes}
+      CurrentDirectory: {field: win.eventdata.currentDirectory}
+
+  - logsource: {product: windows, service: security}
+    parents:
+      - {if_group: windows_security}
+    keywords: false
+    fields:
+      EventID: {field: win.system.eventID}
+      SubjectUserName: {field: win.eventdata.subjectUserName}
+      TargetUserName: {field: win.eventdata.targetUserName}
+      LogonType: {field: win.eventdata.logonType}
+      IpAddress: {field: win.eventdata.ipAddress}
+      WorkstationName: {field: win.eventdata.workstationName}
+      ServiceName: {field: win.eventdata.serviceName}
+      ServiceFileName: {field: win.eventdata.serviceFileName}
+      ProcessName: {field: win.eventdata.processName}

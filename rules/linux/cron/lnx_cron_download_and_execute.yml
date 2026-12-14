@@ -1,0 +1,26 @@
+title: Cron Job Downloads A Script And Pipes It To A Shell
+id: 7c7ce8f5-092b-42a7-8f0d-183d7646ae29
+status: experimental
+description: Cron ran a job that fetches remote content with curl or wget and executes it in a shell, a common persistence and beaconing pattern.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.persistence
+  - attack.t1053.003
+  - attack.t1105
+logsource:
+  product: linux
+  service: cron
+detection:
+  keywords_fetch:
+    - 'curl '
+    - 'wget '
+  keywords_shell:
+    - '| bash'
+    - '|bash'
+    - '| sh'
+    - '|sh'
+  condition: keywords_fetch and keywords_shell
+falsepositives:
+  - Self-updating tools installed through curl | sh
+level: high

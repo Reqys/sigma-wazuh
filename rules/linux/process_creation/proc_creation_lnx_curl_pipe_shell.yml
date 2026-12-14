@@ -1,0 +1,20 @@
+title: Remote Script Piped Into A Shell
+id: afe40cec-8b7f-4cb3-ac3d-97bcd996aba9
+status: experimental
+description: curl or wget output goes straight into a shell interpreter, so the downloaded code runs without ever touching disk.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.execution
+  - attack.t1059.004
+  - attack.t1105
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|re: '\b(curl|wget)\b[^|;]*\|\s*(sudo\s+)?(ba|da|z|k)?sh\b'
+  condition: selection
+falsepositives:
+  - Vendor install one-liners
+level: high

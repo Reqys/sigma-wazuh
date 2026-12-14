@@ -1,0 +1,29 @@
+title: Shell Utility Writes To sshd_config
+id: de647b52-1525-4e0b-aec7-314e0b912202
+status: experimental
+description: sed, tee or cp writes to the SSH daemon configuration, for example to enable root or password login.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.persistence
+  - attack.t1098
+  - attack.defense-evasion
+  - attack.t1556
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection_exec:
+    type: EXECVE
+    exe|endswith:
+      - '/sed'
+      - '/tee'
+      - '/cp'
+  selection_target:
+    - a1|contains: '/etc/ssh/sshd_config'
+    - a2|contains: '/etc/ssh/sshd_config'
+    - a3|contains: '/etc/ssh/sshd_config'
+  condition: selection_exec and selection_target
+falsepositives:
+  - Configuration management agents
+level: high

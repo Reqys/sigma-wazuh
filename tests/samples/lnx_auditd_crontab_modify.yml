@@ -1,0 +1,7 @@
+﻿sigma_id: 17eeff63-fc4c-40e5-b73b-9007e3730a49
+match:
+  - 'type=SYSCALL msg=audit(1765706400.101:501): arch=c000003e syscall=59 success=yes exit=0 a0=5612 a1=5613 a2=5614 a3=0 items=2 ppid=900 pid=901 auid=1000 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=pts0 ses=3 comm="crontab" exe="/usr/bin/crontab" key="exec" type=EXECVE msg=audit(1765706400.101:501): argc=2 a0="crontab" a1="-e"'
+  - 'type=SYSCALL msg=audit(1765706400.102:502): arch=c000003e syscall=59 success=yes exit=0 a0=5612 a1=5613 a2=5614 a3=0 items=2 ppid=900 pid=902 auid=1000 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=pts0 ses=3 comm="crontab" exe="/usr/bin/crontab" key="exec" type=EXECVE msg=audit(1765706400.102:502): argc=2 a0="crontab" a1="/tmp/jobs.txt"'
+no_match:
+  - 'type=SYSCALL msg=audit(1765706400.104:504): arch=c000003e syscall=59 success=yes exit=0 a0=5612 a1=5613 a2=5614 a3=0 items=2 ppid=900 pid=904 auid=1000 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=pts0 ses=3 comm="crontab" exe="/usr/bin/crontab" key="exec" type=EXECVE msg=audit(1765706400.104:504): argc=2 a0="crontab" a1="-l"'
+  - 'type=SYSCALL msg=audit(1765706400.105:505): arch=c000003e syscall=59 success=yes exit=0 a0=5612 a1=5613 a2=5614 a3=0 items=2 ppid=900 pid=905 auid=1000 uid=1000 gid=1000 euid=1000 suid=1000 fsuid=1000 egid=1000 sgid=1000 fsgid=1000 tty=pts0 ses=3 comm="ls" exe="/usr/bin/ls" key="exec" type=EXECVE msg=audit(1765706400.105:505): argc=2 a0="ls" a1="-e"'

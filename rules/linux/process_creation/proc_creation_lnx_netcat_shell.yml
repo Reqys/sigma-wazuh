@@ -1,0 +1,26 @@
+title: Netcat Started With A Shell Attached
+id: ef42ffc6-ed5e-40fc-a579-c033db0c5bc8
+status: experimental
+description: nc, ncat or netcat runs with -e or -c, which binds a shell to a network connection (bind or reverse shell).
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith:
+      - '/nc'
+      - '/ncat'
+      - '/netcat'
+  selection_flag:
+    CommandLine|contains:
+      - ' -e '
+      - ' -c '
+  condition: selection_img and selection_flag
+falsepositives:
+  - Rare; netcat with -e is mostly used for shells
+level: high

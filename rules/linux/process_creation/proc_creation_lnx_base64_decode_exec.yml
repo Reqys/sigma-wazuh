@@ -1,0 +1,33 @@
+title: Base64 Payload Decoded And Executed
+id: b51cd5a6-d88e-43cd-be68-ca28a33ee524
+status: experimental
+description: A base64 blob is decoded and piped into a shell, a common way to hide a command from simple string matching.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.defense-evasion
+  - attack.t1140
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_decode:
+    CommandLine|contains|all:
+      - 'base64'
+      - ' -d'
+  selection_exec:
+    CommandLine|contains:
+      - '| bash'
+      - '|bash'
+      - '| sh'
+      - '|sh'
+  filter_certs:
+    CommandLine|contains:
+      - '.pem'
+      - '.crt'
+  condition: all of selection_* and not filter_certs
+falsepositives:
+  - Scripts that ship embedded installers
+level: high

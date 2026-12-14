@@ -1,0 +1,7 @@
+sigma_id: 5b772f82-4b49-42ce-813c-47daf45c42f0
+match:
+  - 'Dec 14 10:03:01 target01 sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/bin/sh -c echo ''svc_backup ALL=(ALL) NOPASSWD:ALL'' > /etc/sudoers.d/svc_backup'
+  - 'Dec 14 10:03:02 target01 sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/tee -a /etc/sudoers'
+no_match:
+  - 'Dec 14 10:03:03 target01 sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/sbin/visudo -c'
+  - 'Dec 14 10:03:04 target01 sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/cat /etc/sudoers'

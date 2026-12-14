@@ -1,0 +1,20 @@
+title: SSH Login Attempt For A Non-Existent User
+id: c0003e9f-4e5f-497d-9ab8-12e8a7ff38a2
+status: experimental
+description: Password guessing against SSH often tries account names that do not exist on the host.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+logsource:
+  product: linux
+  service: sshd
+detection:
+  keywords:
+    - 'Failed password for invalid user'
+    - 'Invalid user '
+  condition: keywords
+falsepositives:
+  - Users mistyping their login name
+level: medium

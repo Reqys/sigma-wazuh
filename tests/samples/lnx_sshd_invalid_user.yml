@@ -1,0 +1,7 @@
+sigma_id: c0003e9f-4e5f-497d-9ab8-12e8a7ff38a2
+match:
+  - 'Dec 14 10:00:01 target01 sshd[1234]: Failed password for invalid user admin from 172.19.0.7 port 40000 ssh2'
+  - 'Dec 14 10:00:02 target01 sshd[1235]: Invalid user oracle from 172.19.0.7 port 40001'
+no_match:
+  - 'Dec 14 10:00:03 target01 sshd[1236]: Failed password for analyst from 172.19.0.7 port 40002 ssh2'
+  - 'Dec 14 10:00:04 target01 sshd[1237]: Accepted password for analyst from 172.19.0.7 port 40003 ssh2'

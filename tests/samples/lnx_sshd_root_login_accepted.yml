@@ -1,0 +1,7 @@
+sigma_id: 8ba7bcdb-c821-456c-9fcc-5147abef2ab9
+match:
+  - 'Dec 14 10:01:01 target01 sshd[2234]: Accepted password for root from 172.19.0.7 port 40010 ssh2'
+  - 'Dec 14 10:01:02 target01 sshd[2235]: Accepted publickey for root from 172.19.0.7 port 40011 ssh2: RSA SHA256:Q2vN0abcdEFGhijkLMNopQRstuVWxyz0123456789ab'
+no_match:
+  - 'Dec 14 10:01:03 target01 sshd[2236]: Accepted password for analyst from 172.19.0.7 port 40012 ssh2'
+  - 'Dec 14 10:01:04 target01 sshd[2237]: Failed password for root from 172.19.0.7 port 40013 ssh2'

@@ -1,0 +1,124 @@
+{
+  "17eeff63-fc4c-40e5-b73b-9007e3730a49": {
+    "title": "Crontab Edited Or Replaced",
+    "file": "rules/linux/auditd/lnx_auditd_crontab_modify.yml",
+    "wazuh_ids": [
+      100500
+    ],
+    "skipped": null
+  },
+  "7bc18a10-65dc-403d-b9ef-7ad71bc1e6df": {
+    "title": "Curl Or Wget Writes A Download Into A Temp Directory",
+    "file": "rules/linux/auditd/lnx_auditd_download_to_tmp.yml",
+    "wazuh_ids": [
+      100501,
+      100502,
+      100503,
+      100504
+    ],
+    "skipped": null
+  },
+  "de647b52-1525-4e0b-aec7-314e0b912202": {
+    "title": "Shell Utility Writes To sshd_config",
+    "file": "rules/linux/auditd/lnx_auditd_sshd_config_write.yml",
+    "wazuh_ids": [
+      100505,
+      100506,
+      100507
+    ],
+    "skipped": null
+  },
+  "6a0dd59f-b884-4303-8007-b73c12e42be5": {
+    "title": "New Local User With UID 0",
+    "file": "rules/linux/auth/lnx_auth_uid0_user_created.yml",
+    "wazuh_ids": [
+      100508,
+      100509
+    ],
+    "skipped": null
+  },
+  "7c7ce8f5-092b-42a7-8f0d-183d7646ae29": {
+    "title": "Cron Job Downloads A Script And Pipes It To A Shell",
+    "file": "rules/linux/cron/lnx_cron_download_and_execute.yml",
+    "wazuh_ids": [
+      100510,
+      100511
+    ],
+    "skipped": null
+  },
+  "b51cd5a6-d88e-43cd-be68-ca28a33ee524": {
+    "title": "Base64 Payload Decoded And Executed",
+    "file": "rules/linux/process_creation/proc_creation_lnx_base64_decode_exec.yml",
+    "wazuh_ids": [
+      100512,
+      100513
+    ],
+    "skipped": null
+  },
+  "afe40cec-8b7f-4cb3-ac3d-97bcd996aba9": {
+    "title": "Remote Script Piped Into A Shell",
+    "file": "rules/linux/process_creation/proc_creation_lnx_curl_pipe_shell.yml",
+    "wazuh_ids": [
+      100514,
+      100515
+    ],
+    "skipped": null
+  },
+  "ef42ffc6-ed5e-40fc-a579-c033db0c5bc8": {
+    "title": "Netcat Started With A Shell Attached",
+    "file": "rules/linux/process_creation/proc_creation_lnx_netcat_shell.yml",
+    "wazuh_ids": [
+      100516,
+      100517
+    ],
+    "skipped": null
+  },
+  "ddce65ec-380e-471e-9a17-d6413fbfa93c": {
+    "title": "SSH Brute Force From One Source",
+    "file": "rules/linux/sshd/lnx_sshd_bruteforce_count.yml",
+    "wazuh_ids": [],
+    "skipped": "timeframe (correlation) is not converted"
+  },
+  "c0003e9f-4e5f-497d-9ab8-12e8a7ff38a2": {
+    "title": "SSH Login Attempt For A Non-Existent User",
+    "file": "rules/linux/sshd/lnx_sshd_invalid_user.yml",
+    "wazuh_ids": [
+      100518
+    ],
+    "skipped": null
+  },
+  "8ba7bcdb-c821-456c-9fcc-5147abef2ab9": {
+    "title": "Successful SSH Login As Root",
+    "file": "rules/linux/sshd/lnx_sshd_root_login_accepted.yml",
+    "wazuh_ids": [
+      100519
+    ],
+    "skipped": null
+  },
+  "d0840710-29c2-479d-a706-855a96e4f1d0": {
+    "title": "Interactive Root Shell Through Sudo",
+    "file": "rules/linux/sudo/lnx_sudo_root_shell.yml",
+    "wazuh_ids": [
+      100520
+    ],
+    "skipped": null
+  },
+  "5b772f82-4b49-42ce-813c-47daf45c42f0": {
+    "title": "Sudo Command Grants Passwordless Sudo Or Writes To Sudoers",
+    "file": "rules/linux/sudo/lnx_sudo_sudoers_nopasswd.yml",
+    "wazuh_ids": [
+      100521,
+      100522
+    ],
+    "skipped": null
+  },
+  "3db0d6b3-17f2-4e57-8892-8d96bd13808b": {
+    "title": "Certutil Used To Download A File",
+    "file": "rules/windows/proc_creation_win_certutil_download.yml",
+    "wazuh_ids": [
+      100523,
+      100524
+    ],
+    "skipped": null
+  }
+}

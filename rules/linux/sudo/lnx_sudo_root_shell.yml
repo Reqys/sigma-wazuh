@@ -1,0 +1,25 @@
+title: Interactive Root Shell Through Sudo
+id: d0840710-29c2-479d-a706-855a96e4f1d0
+status: experimental
+description: A user starts a shell as root with sudo (sudo bash, sudo su, sudo -s style), leaving only one log line for everything run afterwards.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.003
+logsource:
+  product: linux
+  service: sudo
+detection:
+  selection:
+    USER: root
+    COMMAND|endswith:
+      - '/bin/bash'
+      - '/bin/sh'
+      - '/bin/zsh'
+      - '/bin/dash'
+      - '/bin/su'
+  condition: selection
+falsepositives:
+  - Administrators who work in a root shell by habit
+level: low

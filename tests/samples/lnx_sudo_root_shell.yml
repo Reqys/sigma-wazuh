@@ -1,0 +1,7 @@
+sigma_id: d0840710-29c2-479d-a706-855a96e4f1d0
+match:
+  - 'Dec 14 10:02:01 target01 sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/bin/bash'
+  - 'Dec 14 10:02:02 target01 sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/su'
+no_match:
+  - 'Dec 14 10:02:03 target01 sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/apt update'
+  - 'Dec 14 10:02:04 target01 sudo:  analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=postgres ; COMMAND=/bin/bash'

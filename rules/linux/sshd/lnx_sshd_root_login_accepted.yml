@@ -1,0 +1,22 @@
+title: Successful SSH Login As Root
+id: 8ba7bcdb-c821-456c-9fcc-5147abef2ab9
+status: experimental
+description: A direct root login over SSH. Most hardened hosts forbid it, so a success usually means the configuration was weakened or a root password leaked.
+author: Kadir Yasarsoy
+date: 2026-12-14
+tags:
+  - attack.initial-access
+  - attack.t1078.003
+  - attack.t1021.004
+logsource:
+  product: linux
+  service: sshd
+detection:
+  keywords:
+    '|all':
+      - 'Accepted '
+      - ' for root from '
+  condition: keywords
+falsepositives:
+  - Break-glass access on hosts that still allow root login
+level: high
