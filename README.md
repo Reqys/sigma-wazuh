@@ -8,31 +8,6 @@ It is the rule-engineering half of a small Wazuh detection lab
 ([wazuh-detection-lab](https://github.com/Reqys/wazuh-detection-lab)): write detections once in
 Sigma, generate the Wazuh XML, and keep a test that fails the moment a rule stops matching.
 
-## Results
-
-Run against a Wazuh 4.14.11 manager (`results/logtest-run.txt`):
-
-- **13 of 14** Sigma rules converted into **25** Wazuh rules
-- **12 of 12** testable rules proven: **47 of 47** sample lines behave as expected
-  (23 attack lines raise the converted rule, 24 benign lines do not)
-
-| Sigma rule | ATT&CK | Logsource | Wazuh rule ids |
-|---|---|---|---|
-| SSH login attempt for a non-existent user | T1110.001 | sshd | 100518 |
-| Successful SSH login as root | T1078.003 | sshd | 100519 |
-| Sudo command grants NOPASSWD or writes to sudoers | T1548.003 | sudo | 100521–100522 |
-| Interactive root shell through sudo | T1548.003 | sudo | 100520 |
-| New local user with UID 0 | T1136.001 | auth | 100508–100509 |
-| Cron job downloads a script and pipes it to a shell | T1053.003, T1105 | cron | 100510–100511 |
-| Curl or wget writes a download into a temp directory | T1105 | auditd | 100501–100504 |
-| Shell utility writes to sshd_config | T1098, T1556 | auditd | 100505–100507 |
-| Crontab edited or replaced | T1053.003 | auditd | 100500 |
-| Remote script piped into a shell | T1059.004 | process_creation | 100514–100515 |
-| Base64 payload decoded and executed | T1140 | process_creation | 100512–100513 |
-| Netcat started with a shell attached | T1059.004 | process_creation | 100516–100517 |
-| Certutil used to download a file | T1105 | Windows process_creation | 100523–100524 (converted, not replayed) |
-| SSH brute force from one source | T1110 | sshd | skipped: uses `count()` over a timeframe |
-
 Generated output: [`examples/sigma_rules.xml`](examples/sigma_rules.xml),
 [`examples/conversion-report.md`](examples/conversion-report.md).
 
@@ -126,5 +101,5 @@ mappings/      logsource → Wazuh parent and field maps
 rules/         Sigma rules (Linux sshd, sudo, auth, cron, auditd, process_creation; one Windows)
 tests/         samples/*.yml replay data, test_convert.py unit tests
 examples/      generated sigma_rules.xml, map and conversion report
-results/       logtest-run.txt from the run above
+results/       logtest-run.txt from a test run
 ```
